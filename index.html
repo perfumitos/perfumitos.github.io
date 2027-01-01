@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Z0OyhG4XvFbNHufUNtRdrXfOfork1K5k4gPcb29EULU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-TkFNLbbmIkzci9P+LlN8AHQdak7wftdg3ut4/MRndK4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://www.scento.com; font-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi colección de perfumes</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%2226%22 font-size=%2226%22>🧴</text></svg>">
@@ -15,11 +15,13 @@ button{cursor:pointer}
 .topinner{max-width:1380px;margin:0 auto;padding:14px 28px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:650;letter-spacing:-.3px;color:#1f2937;margin-right:4px}
 .logo svg{display:block}
-.pills,.views{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.navtabs,.pills,.views{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .pill,.vbtn{border:1px solid #D3DDD0;background:#F4F7F2;color:#4b5563;border-radius:999px;padding:6px 12px;font-size:13px}
 .pill:hover,.vbtn:hover{background:#EAF0E7}
 .pill.on,.vbtn.on{background:#1f2937;color:#fff;border-color:#1f2937}
-.views{padding-left:10px;border-left:1px solid #D3DDD0}
+.navtabs .vbtn.on{background:#2f5d34;border-color:#2f5d34;color:#fff;font-weight:600}
+.views,.pills{padding-left:10px;border-left:1px solid #D3DDD0}
+.coll-only.hide{display:none!important}
 .tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .search{position:relative}
 .search input{width:190px;border:1px solid #D3DDD0;background:#F3F6F1;border-radius:999px;padding:7px 12px 7px 32px;font-size:13px;color:#1f2937;outline:none}
@@ -30,10 +32,12 @@ button{cursor:pointer}
 .tbtn.primary{background:#2f5d34;border-color:#2f5d34;color:#fff;font-weight:600}
 .tbtn.primary:hover{background:#274e2b}
 main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
-.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
 .filters .lbl{font-size:12px;color:#6b7280;margin-right:2px}
 .fchip{border:1px solid #D3DDD0;background:#F4F7F2;color:#4b5563;border-radius:999px;padding:4px 10px;font-size:12.5px}
+.fchip:hover{background:#EAF0E7}
 .fchip.on{background:#3f6b45;border-color:#3f6b45;color:#fff}
+.fselect{border:1px solid #D3DDD0;background:#fff;color:#1f2937;border-radius:999px;padding:5px 12px;font-size:13px;max-width:100%}
 .shelf{margin-top:26px}
 .shelf-h{display:flex;align-items:baseline;gap:8px;margin:0 0 6px 2px}
 .shelf-h h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.2px;color:#374151}
@@ -63,7 +67,7 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
 .bigsearch input:focus{border-color:#3f6b45;box-shadow:0 0 0 3px rgba(63,107,69,.15)}
 .bigsearch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.5}
 .hero .results{margin-top:14px;text-align:left}
-.hero .manual-link{margin-top:14px;font-size:13.5px;color:#4b5563}
+.hero .manual-link{margin-top:14px;font-size:13.5px;color:#4b5563;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .linkbtn{border:0;background:none;color:#2f5d34;text-decoration:underline;padding:0;font-size:inherit}
 .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .chip{border:1px solid #D3DDD0;background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;color:#374151}
@@ -76,43 +80,82 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
 .res-pic .ph{width:40px;height:58px;font-size:15px}
 .res-info{flex:1 1 auto;min-width:0}
 .res-brand{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#7d857b}
-.res-name{font-size:15px;font-weight:600;color:#1f2937;line-height:1.25;border:0;background:none;padding:0;text-align:left;color:#1f2937}
+.res-name{font-size:15px;font-weight:600;color:#1f2937;line-height:1.25;border:0;background:none;padding:0;text-align:left}
 .res-meta{font-size:12px;color:#6b7280;margin-top:2px}
 .res-actions{display:flex;gap:6px;flex:0 0 auto}
 .sbtn{border:1px solid #c9d6c4;background:#F4F7F2;border-radius:999px;padding:6px 11px;font-size:13px;color:#2f4a33;white-space:nowrap}
+.sbtn:hover{background:#EAF0E7}
 .sbtn.on{background:#2f5d34;border-color:#2f5d34;color:#fff}
 .sbtn.wish.on{background:#9a7040;border-color:#9a7040;color:#fff}
 .sbtn.danger{color:#9c2f1b;border-color:#e6c8c1;background:#fdf3f1}
+.sbtn:disabled{opacity:.6;cursor:wait}
 .res-none{padding:14px;text-align:center;color:#4b5563;font-size:14px;background:#fff;border:1px dashed #c9d6c4;border-radius:14px}
 
-.list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
-.lcard{background:#F5F8F3;border:1px solid #D5DFD2;border-radius:12px;overflow:hidden}
-.lcard.tengo{border-left:4px solid #5d8a5f}
-.lcard.wishlist{border-left:4px solid #d8c29d}
-.ltoggle{display:flex;align-items:center;gap:14px;width:100%;padding:8px 14px 8px 10px;border:0;background:transparent;color:inherit;text-align:left}
-.ltoggle:hover{background:#EAF0E7}
-.lpic{flex:0 0 72px;width:72px;height:78px;display:flex;align-items:flex-end;justify-content:center}
-.lpic img{max-height:74px;max-width:100%;object-fit:contain;object-position:bottom}
-.lpic .ph{width:44px;height:64px;font-size:16px}
-.lhead{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
-.lhead .brandline{margin-top:0}
-.lhead .pname{font-size:16px;margin-top:2px}
-.lmeta{font-size:12.5px;color:#6b7280;margin-top:2px}
-.lbadges{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;align-items:center}
-.chev{flex:0 0 auto;color:#6b7280;font-size:18px}
+/* Scento results block */
+.scento-box{margin-top:12px;background:#F5F8F3;border:1px solid #D5DFD2;border-radius:14px;padding:12px}
+.scento-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.scento-head h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#2f5d34}
+.scento-tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#e6f0e6;color:#2f5d34;font-weight:600}
+.scento-note{font-size:12px;color:#6b7280;margin:6px 2px 0;line-height:1.4}
+.scento-cite{margin-top:16px;padding:10px 12px;background:#F4F7F2;border:1px solid #D5DFD2;border-radius:10px;font-size:12.5px;color:#4b5563;display:flex;flex-direction:column;gap:4px}
+.scento-cite a{color:#2f5d34;font-weight:600;text-decoration:none;border-bottom:1px solid #9db89a;align-self:flex-start}
+.scento-cite a:hover{border-bottom-color:#2f5d34}
+.scento-trigger{margin-top:10px;text-align:center;font-size:13px;color:#4b5563}
+.photo-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px;padding:8px 10px;background:#F8FAF7;border:1px solid #DCE4D8;border-radius:10px;font-size:12.5px;color:#4b5563}
+.photo-bar .pl{margin-right:auto}
 
-.backdrop{position:fixed;inset:0;background:rgba(31,41,55,.28);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:40}
+/* Full Catalog View */
+.cat-panel{margin-top:14px;background:#F5F8F3;border:1px solid #D5DFD2;border-radius:16px;padding:16px}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cat-head h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.3px;color:#2b3a2d}
+.cat-count{font-size:13px;color:#6b7280}
+.cat-search{position:relative;max-width:540px}
+.cat-search input{width:100%;border:1px solid #c9d6c4;background:#fff;border-radius:999px;padding:10px 14px 10px 38px;font-size:15px;outline:none;color:#1f2937}
+.cat-search input:focus{border-color:#3f6b45;box-shadow:0 0 0 3px rgba(63,107,69,.15)}
+.cat-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.5}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:16px}
+.cat-card{background:#fff;border:1px solid #DCE4D8;border-radius:14px;padding:12px;display:flex;flex-direction:column;min-width:0;transition:box-shadow .15s ease}
+.cat-card:hover{box-shadow:0 4px 14px rgba(47,93,52,.08)}
+.cat-open{appearance:none;border:0;background:transparent;padding:0;text-align:center;color:inherit;display:flex;flex-direction:column;align-items:center;flex:1 1 auto;min-width:0}
+.cat-pic{height:112px;width:100%;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
+.cat-pic img{max-height:106px;max-width:85%;width:auto;height:auto;object-fit:contain;object-position:bottom}
+.cat-pic .ph{width:54px;height:86px;font-size:18px}
+.cat-name{margin-top:3px;font-size:14px;font-weight:600;color:#1f2937;line-height:1.25;overflow-wrap:anywhere}
+.cat-meta{margin-top:4px;font-size:11.5px;color:#6b7280;line-height:1.3}
+.cat-tags{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.cat-tag{font-size:10.5px;padding:2px 7px;border-radius:999px;background:#F4F7F2;border:1px solid #DCE4D8;color:#4b5563}
+.cat-actions{display:flex;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid #EEF2EC}
+.cat-actions .sbtn{flex:1 1 0;text-align:center;padding:6px 6px;font-size:12.5px}
+.cat-more{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+.list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.lcard{background:#F5F8F3;border:1px solid #DCE4D8;border-radius:14px;overflow:hidden}
+.lcard.wishlist{border-style:dashed;border-color:#D8C9AE}
+.ltoggle{width:100%;border:0;background:transparent;padding:10px 14px;display:flex;align-items:center;gap:12px;text-align:left;color:inherit}
+.ltoggle:hover{background:#EDF3EA}
+.lpic{flex:0 0 54px;width:54px;height:66px;display:flex;align-items:flex-end;justify-content:center}
+.lpic img{max-height:64px;max-width:100%;object-fit:contain;object-position:bottom}
+.lpic .ph{width:40px;height:56px;font-size:15px}
+.lhead{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lhead .brandline{margin-top:0}
+.lhead .pname{margin-top:0;font-size:15px}
+.lmeta{font-size:12px;color:#6b7280}
+.lbadges{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;align-items:center}
+.chev{font-size:20px;color:#8a9688;flex:0 0 auto}
+
+.backdrop{position:fixed;inset:0;background:rgba(15,23,42,.38);opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:40}
 .backdrop.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#F2F6F0;z-index:50;transform:translateX(104%);transition:transform .28s ease;box-shadow:-12px 0 40px rgba(31,41,55,.12);display:flex;flex-direction:column}
-.drawer.on{transform:none}
-.drawer.wide{width:min(560px,100%)}
-.drawer-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;border-bottom:1px solid #D3DDD0}
-.drawer-top .kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7d857b}
-.xbtn{border:0;background:#e6ede3;width:34px;height:34px;border-radius:50%;font-size:20px;color:#4b5563;line-height:1}
-.drawer-body{overflow:auto;padding:8px 22px 36px;-webkit-overflow-scrolling:touch}
-.d-hero{display:flex;gap:16px;align-items:flex-end;padding:8px 0 6px}
-.d-hero img{height:150px;width:auto;max-width:140px;object-fit:contain}
-.d-hero .ph{width:90px;height:140px;font-size:28px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:560px;max-width:100vw;background:#F7FAF5;box-shadow:-12px 0 36px rgba(15,23,42,.18);transform:translateX(100%);transition:transform .24s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.wide{width:640px}
+.drawer.on{transform:translateX(0)}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 10px;border-bottom:1px solid #D3DDD0;background:#F2F6F0}
+.drawer-top .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
+.xbtn{border:1px solid #D3DDD0;background:#F4F7F2;border-radius:999px;width:34px;height:34px;font-size:20px;line-height:1;color:#374151}
+.xbtn:hover{background:#EAF0E7}
+.drawer-body{overflow-y:auto;padding:10px 22px 32px;flex:1}
+.d-hero{display:flex;gap:16px;align-items:center;padding:12px 0 6px}
+.d-hero img{height:112px;width:auto;max-width:110px;object-fit:contain;flex:0 0 auto}
+.d-hero .ph{width:66px;height:100px;flex:0 0 auto}
 .d-brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7d857b}
 .d-hero h2{margin:4px 0 4px;font-size:24px;font-weight:550;letter-spacing:-.3px;line-height:1.15}
 .d-meta{font-size:13px;color:#6b7280}
@@ -175,7 +218,7 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
   .topinner{padding:10px 12px;gap:8px}
   .logo{font-size:20px}
   .tools{margin-left:auto}
-  .views{padding-left:0;border-left:0}
+  .views,.pills{padding-left:0;border-left:0}
   main{padding:4px 12px 40px}
   .foot{padding:0 14px 26px}
   .search{order:5;flex:1 1 100%}
@@ -194,9 +237,21 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
   .res-actions{width:100%;padding-left:68px}
   .res-actions .sbtn{flex:1 1 0;text-align:center;padding:8px 10px}
   .tbtn,.pill,.vbtn{padding:6px 10px}
+  .cat-panel{padding:12px}
+  .cat-head h1{font-size:19px}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cat-card{padding:9px}
+  .cat-pic{height:92px}
+  .cat-pic img{max-height:88px}
+  .cat-name{font-size:13px}
+  .cat-actions{gap:4px}
+  .cat-actions .sbtn{font-size:11.5px;padding:6px 4px}
 }
 @media (max-width:400px){
   .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:340px){
+  .cat-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.drawer,.backdrop,.toast{transition:none}}
 </style>
@@ -208,17 +263,21 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
       <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><rect x="8" y="1" width="6" height="4" rx="1" fill="#3f6b45"/><rect x="7" y="5" width="8" height="3" rx="1" fill="#2f5d34"/><rect x="3" y="8" width="16" height="17" rx="3" fill="#3f7a48"/><rect x="6" y="13" width="10" height="7" rx="1" fill="#e7f2e6"/></svg>
       Perfumes
     </div>
-    <div class="pills" role="group" aria-label="Estado" id="statusPills"></div>
-    <div class="views" role="group" aria-label="Agrupar">
+    <div class="navtabs" role="tablist" aria-label="Sección">
+      <button type="button" class="vbtn on" role="tab" aria-selected="true" data-tab="collection">Mi colección</button>
+      <button type="button" class="vbtn" role="tab" aria-selected="false" data-tab="catalog" id="catTabBtn">Catálogo</button>
+    </div>
+    <div class="pills coll-only" role="group" aria-label="Estado" id="statusPills"></div>
+    <div class="views coll-only" role="group" aria-label="Agrupar">
       <button type="button" class="vbtn on" data-group="season">Por estación</button>
       <button type="button" class="vbtn" data-group="status">Tengo y Wishlist</button>
     </div>
-    <div class="views" role="group" aria-label="Vista">
+    <div class="views coll-only" role="group" aria-label="Vista">
       <button type="button" class="vbtn on" data-layout="shelf">Estantería</button>
       <button type="button" class="vbtn" data-layout="list">Lista</button>
     </div>
     <div class="tools">
-      <label class="search" id="collSearchWrap">
+      <label class="search coll-only" id="collSearchWrap">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="collq" type="search" placeholder="Buscar en mi colección" autocomplete="off">
       </label>
@@ -230,7 +289,7 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
   </div>
 </header>
 <main id="main"></main>
-<footer class="foot">Las opiniones son resúmenes de lo que dijeron los creadores en sus videos, con el link al minuto. Las notas, los acordes y los puntajes vienen de Fragrantica. Tu colección se guarda solo en este navegador: exportala para hacer una copia o pasarla a otro dispositivo.</footer>
+<footer class="foot">Las opiniones son resúmenes de lo que dijeron los creadores en sus videos, con el link al minuto. Las notas, los acordes y los puntajes del catálogo vienen de Fragrantica; las fichas agregadas fuera del catálogo vienen de <a href="https://www.scento.com/" target="_blank" rel="noopener noreferrer" style="color:#2f5d34">Scento Perfume API (scento.com)</a>. Tu colección se guarda solo en este navegador: exportala para hacer una copia o pasarla a otro dispositivo.</footer>
 <div class="backdrop" id="backdrop"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dtitle">
   <div class="drawer-top">
@@ -246,12 +305,159 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
 var CATALOG = [];
 var BY_ID = Object.create(null);
 var KEY = 'perfumes-coleccion-v1';
+var SCENTO_API = 'https://www.scento.com/api/perfume/v1';
+var SCENTO_CITE = 'Scento Perfume API, scento.com';
 var state = { items: [] };
-var ui = { status: 'all', group: 'season', layout: 'shelf', q: '', season: 'all', occ: 'all' };
+var ui = { tab: 'collection', status: 'all', group: 'season', layout: 'shelf', q: '', season: 'all', occ: 'all' };
+var catUi = { q: '', brand: 'all', gender: 'all', season: 'all', occ: 'all', limit: 48 };
+var BRAND_LIST = [];
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
 
+// ---------- Scento Spanish translation dictionaries ----------
+var TR_FAMILY = {
+  'wood & root': 'Amaderada y raíces',
+  'orchard fruit': 'Frutal',
+  'spice route': 'Especiada',
+  'petal garden': 'Floral',
+  'white bloom': 'Flores blancas',
+  'powder veil': 'Atalcada',
+  'velvet sweet': 'Dulce / Gourmand',
+  'amber & resin': 'Ámbar y resinas',
+  'green leaf': 'Verde / Herbal',
+  'sunlit citrus': 'Cítrica',
+  'sea & breeze': 'Marina / Acuática',
+  'marine': 'Marina',
+  'aquatic': 'Acuática',
+  'leather & smoke': 'Cuero y humo',
+  'smoke & leather': 'Cuero y humo',
+  'musk & skin': 'Almizclada',
+  'aromatic': 'Aromática',
+  'chypre': 'Chipre',
+  'fougere': 'Fougère',
+  'fougère': 'Fougère',
+  'oud': 'Oud',
+  'woody': 'Amaderada',
+  'floral': 'Floral',
+  'citrus': 'Cítrica',
+  'oriental': 'Oriental',
+  'amber': 'Ámbar',
+  'gourmand': 'Gourmand',
+  'fresh': 'Fresca'
+};
+var TR_CONC = {
+  'eau de parfum': 'Eau de Parfum',
+  'eau de toilette': 'Eau de Toilette',
+  'eau de cologne': 'Eau de Cologne',
+  'parfum': 'Parfum',
+  'extrait de parfum': 'Extrait de Parfum',
+  'eau fraiche': 'Eau Fraîche',
+  'eau fraîche': 'Eau Fraîche',
+  'cologne': 'Colonia',
+  'elixir': 'Elixir'
+};
+var TR_SEASON = {
+  'spring': 'Primavera', 'primavera': 'Primavera',
+  'summer': 'Verano', 'verano': 'Verano',
+  'autumn': 'Otoño', 'fall': 'Otoño', 'otono': 'Otoño', 'otoño': 'Otoño',
+  'winter': 'Invierno', 'invierno': 'Invierno'
+};
+var TR_HOUR = {
+  'day': 'Día', 'dia': 'Día', 'día': 'Día',
+  'morning': 'Mañana',
+  'afternoon': 'Tarde', 'tarde': 'Tarde',
+  'evening': 'Atardecer / Noche',
+  'night': 'Noche', 'noche': 'Noche'
+};
+var TR_NOTE = {
+  'bergamot': 'Bergamota', 'calabrian bergamot': 'Bergamota de Calabria', 'lemon': 'Limón', 'amalfi lemon': 'Limón de Amalfi',
+  'lime': 'Lima', 'orange': 'Naranja', 'sweet orange': 'Naranja dulce', 'bitter orange': 'Naranja amarga',
+  'blood orange': 'Naranja sanguina', 'mandarin': 'Mandarina', 'mandarin orange': 'Mandarina', 'tangerine': 'Mandarina',
+  'grapefruit': 'Pomelo', 'citron': 'Cidra', 'yuzu': 'Yuzu', 'citrus': 'Cítricos', 'citrus notes': 'Notas cítricas',
+  'apple': 'Manzana', 'green apple': 'Manzana verde', 'red apple': 'Manzana roja', 'pear': 'Pera',
+  'pineapple': 'Ananá', 'peach': 'Durazno', 'plum': 'Ciruela', 'apricot': 'Damasco', 'mango': 'Mango',
+  'passionfruit': 'Maracuyá', 'passion fruit': 'Maracuyá', 'melon': 'Melón', 'watermelon': 'Sandía',
+  'blackcurrant': 'Grosella negra', 'black currant': 'Grosella negra', 'cassis': 'Casis',
+  'red fruits': 'Frutos rojos', 'red berries': 'Frutos rojos', 'berries': 'Frutos rojos',
+  'raspberry': 'Frambuesa', 'strawberry': 'Frutilla', 'blackberry': 'Mora', 'cherry': 'Cereza', 'sour cherry': 'Cereza ácida',
+  'coconut': 'Coco', 'fig': 'Higo', 'pomegranate': 'Granada', 'lychee': 'Lichi', 'litchi': 'Lichi',
+  'fruity notes': 'Notas frutales', 'dried fruits': 'Frutas secas', 'dates': 'Dátiles',
+  'sea notes': 'Notas marinas', 'marine notes': 'Notas marinas', 'water notes': 'Notas acuáticas',
+  'aquatic notes': 'Notas acuáticas', 'ozonic notes': 'Notas ozónicas', 'sea salt': 'Sal marina', 'salt': 'Sal',
+  'lavender': 'Lavanda', 'mint': 'Menta', 'peppermint': 'Menta', 'spearmint': 'Hierbabuena',
+  'rosemary': 'Romero', 'sage': 'Salvia', 'clary sage': 'Salvia esclarea', 'basil': 'Albahaca', 'thyme': 'Tomillo',
+  'pine': 'Pino', 'cypress': 'Ciprés', 'juniper': 'Enebro', 'juniper berries': 'Bayas de enebro',
+  'eucalyptus': 'Eucalipto', 'green notes': 'Notas verdes', 'violet leaf': 'Hoja de violeta',
+  'fig leaf': 'Hoja de higuera', 'tomato leaf': 'Hoja de tomate', 'bamboo': 'Bambú', 'grass': 'Pasto verde',
+  'tea': 'Té', 'black tea': 'Té negro', 'green tea': 'Té verde', 'white tea': 'Té blanco', 'mate': 'Mate',
+  'rose': 'Rosa', 'turkish rose': 'Rosa turca', 'damask rose': 'Rosa de Damasco', 'may rose': 'Rosa de mayo',
+  'jasmine': 'Jazmín', 'jasmine sambac': 'Jazmín sambac', 'violet': 'Violeta', 'iris': 'Iris',
+  'orris': 'Raíz de lirio', 'orris root': 'Raíz de lirio', 'orange blossom': 'Flor de azahar', 'neroli': 'Neroli',
+  'tuberose': 'Nardo', 'ylang-ylang': 'Ylang-ylang', 'ylang ylang': 'Ylang-ylang',
+  'lily': 'Lirio', 'lily of the valley': 'Lirio de los valles', 'lily-of-the-valley': 'Lirio de los valles',
+  'white flowers': 'Flores blancas', 'floral notes': 'Notas florales', 'peony': 'Peonía', 'magnolia': 'Magnolia',
+  'geranium': 'Geranio', 'freesia': 'Fresia', 'heliotrope': 'Heliotropo', 'gardenia': 'Gardenia',
+  'orchid': 'Orquídea', 'lotus': 'Loto', 'mimosa': 'Mimosa', 'osmanthus': 'Osmanto', 'frangipani': 'Frangipani',
+  'honeysuckle': 'Madreselva', 'carnation': 'Clavel', 'chamomile': 'Manzanilla', 'marigold': 'Caléndula',
+  'cinnamon': 'Canela', 'cardamom': 'Cardamomo', 'nutmeg': 'Nuez moscada', 'clove': 'Clavo de olor', 'cloves': 'Clavo de olor',
+  'ginger': 'Jengibre', 'pepper': 'Pimienta', 'black pepper': 'Pimienta negra', 'pink pepper': 'Pimienta rosa',
+  'white pepper': 'Pimienta blanca', 'sichuan pepper': 'Pimienta de Sichuan', 'saffron': 'Azafrán',
+  'star anise': 'Anís estrellado', 'anise': 'Anís', 'coriander': 'Coriandro', 'cumin': 'Comino',
+  'spices': 'Especias', 'warm spices': 'Especias cálidas', 'fresh spices': 'Especias frescas', 'spicy notes': 'Notas especiadas',
+  'vanilla': 'Vainilla', 'madagascar vanilla': 'Vainilla de Madagascar', 'bourbon vanilla': 'Vainilla Bourbon',
+  'caramel': 'Caramelo', 'sugar': 'Azúcar', 'brown sugar': 'Azúcar mascabo', 'cotton candy': 'Algodón de azúcar',
+  'milk': 'Leche', 'cream': 'Crema', 'whipped cream': 'Crema batida', 'honey': 'Miel', 'praline': 'Praliné',
+  'toffee': 'Toffee', 'butterscotch': 'Caramelo de manteca', 'chocolate': 'Chocolate', 'dark chocolate': 'Chocolate amargo',
+  'white chocolate': 'Chocolate blanco', 'coffee': 'Café', 'cocoa': 'Cacao', 'cacao': 'Cacao',
+  'almond': 'Almendra', 'bitter almond': 'Almendra amarga', 'hazelnut': 'Avellana', 'pistachio': 'Pistacho', 'chestnut': 'Castaña',
+  'tonka bean': 'Haba tonka', 'tonka': 'Haba tonka', 'marshmallow': 'Malvavisco', 'licorice': 'Regaliz',
+  'sweet notes': 'Notas dulces', 'rum': 'Ron', 'cognac': 'Coñac', 'whiskey': 'Whisky', 'whisky': 'Whisky',
+  'bourbon': 'Bourbon', 'boozy notes': 'Notas licorosas', 'wine': 'Vino', 'champagne': 'Champagne',
+  'sandalwood': 'Sándalo', 'cedar': 'Cedro', 'cedarwood': 'Cedro', 'virginia cedar': 'Cedro de Virginia',
+  'atlas cedar': 'Cedro del Atlas', 'vetiver': 'Vetiver', 'haitian vetiver': 'Vetiver de Haití',
+  'patchouli': 'Pachulí', 'oakmoss': 'Musgo de roble', 'moss': 'Musgo', 'birch': 'Abedul',
+  'guaiac wood': 'Madera de gaiac', 'white woods': 'Maderas blancas', 'woody notes': 'Notas amaderadas',
+  'woods': 'Maderas', 'dry wood': 'Maderas secas', 'driftwood': 'Madera a la deriva',
+  'cashmere wood': 'Madera de cachemira', 'cashmeran': 'Cachemira', 'ebony': 'Ébano', 'mahogany': 'Caoba',
+  'oud': 'Oud', 'agarwood': 'Oud', 'agarwood (oud)': 'Oud', 'akigalawood': 'Akigalawood',
+  'amber': 'Ámbar', 'ambergris': 'Ámbar gris', 'amberwood': 'Madera de ámbar', 'ambroxan': 'Ambroxan',
+  'musk': 'Almizcle', 'white musk': 'Almizcle blanco', 'black musk': 'Almizcle negro',
+  'benzoin': 'Benjuí', 'labdanum': 'Ládano', 'incense': 'Incienso', 'frankincense': 'Incienso',
+  'olibanum': 'Olíbano', 'myrrh': 'Mirra', 'elemi': 'Elemí', 'resins': 'Resinas', 'balsamic notes': 'Notas balsámicas',
+  'peru balsam': 'Bálsamo de Perú', 'tolu balsam': 'Bálsamo de Tolú', 'styrax': 'Estoraque',
+  'leather': 'Cuero', 'suede': 'Gamuza', 'tobacco': 'Tabaco', 'tobacco leaf': 'Hoja de tabaco',
+  'smoke': 'Humo', 'ash': 'Ceniza', 'tar': 'Alquitrán', 'powdery notes': 'Notas atalcadas',
+  'coumarin': 'Cumarina', 'iso e super': 'Iso E Super', 'aldehydes': 'Aldehídos', 'beeswax': 'Cera de abejas',
+  'metallic notes': 'Notas metálicas', 'mineral notes': 'Notas minerales'
+};
+
+function trMap(dict, s){
+  if (!s) return '';
+  var k = String(s).trim().toLowerCase();
+  return has(dict, k) ? dict[k] : String(s).trim();
+}
+function trFamily(s){ return trMap(TR_FAMILY, s); }
+function trConc(s){ return trMap(TR_CONC, s); }
+function trNote(s){ return trMap(TR_NOTE, s); }
+function trSeason(s){ return trMap(TR_SEASON, s); }
+function trHour(s){ return trMap(TR_HOUR, s); }
+
+function shelfFromSeasons(arr){
+  if (!Array.isArray(arr) || !arr.length) return 'none';
+  var warm = false, cold = false;
+  arr.forEach(function(s){
+    var k = String(s || '').toLowerCase();
+    if (k === 'spring' || k === 'summer' || k === 'primavera' || k === 'verano') warm = true;
+    if (k === 'autumn' || k === 'fall' || k === 'winter' || k === 'otono' || k === 'otoño' || k === 'invierno') cold = true;
+  });
+  if (warm && cold) return 'versatile';
+  if (warm) return 'warm';
+  if (cold) return 'cold';
+  return 'none';
+}
+
+// ---------- storage & security ----------
 function load(){
   try {
     var raw = localStorage.getItem(KEY);
@@ -269,8 +475,52 @@ var MANUAL_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 function safeImg(v){
   return (typeof v === 'string' && v.length <= MAX_IMG_CHARS && IMG_RE.test(v)) ? v : null;
 }
+function safeScentoUrl(u){
+  if (typeof u !== 'string') return null;
+  try {
+    var parsed = new URL(u);
+    if (parsed.protocol !== 'https:') return null;
+    if (parsed.hostname !== 'www.scento.com' && parsed.hostname !== 'scento.com') return null;
+    return parsed.href;
+  } catch (e) { return null; }
+}
+function scentoSlugFromPage(pageUrl){
+  var safe = safeScentoUrl(pageUrl);
+  if (!safe) return null;
+  try {
+    var p = new URL(safe).pathname;
+    var m = p.match(/^\/(?:[a-z]{2}\/)?perfumes\/([a-z0-9-]+)\/?$/i);
+    return m ? m[1].toLowerCase() : null;
+  } catch (e) { return null; }
+}
+function scentoItemId(slug){
+  var clean = String(slug || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  var id = 's-' + (clean || Date.now().toString(36));
+  return MANUAL_ID_RE.test(id) ? id : ('s-' + Date.now().toString(36));
+}
 function newManualId(){ return 'm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
 function has(obj, k){ return typeof k === 'string' && Object.prototype.hasOwnProperty.call(obj, k); }
+
+function cleanStrArr(arr, maxLen, maxItem){
+  if (!Array.isArray(arr)) return [];
+  var out = [];
+  for (var i = 0; i < arr.length && out.length < maxLen; i++) {
+    if (typeof arr[i] !== 'string') continue;
+    var s = arr[i].trim().slice(0, maxItem);
+    if (s) out.push(s);
+  }
+  return out;
+}
+function cleanTokenArr(arr, validDict){
+  if (!Array.isArray(arr)) return [];
+  var out = [], seen = Object.create(null);
+  for (var i = 0; i < arr.length && out.length < 8; i++) {
+    if (typeof arr[i] !== 'string') continue;
+    var k = arr[i].trim().toLowerCase();
+    if (has(validDict, k) && !seen[k]) { seen[k] = 1; out.push(k); }
+  }
+  return out;
+}
 
 function cleanItems(arr){
   if (!Array.isArray(arr)) return [];
@@ -278,7 +528,41 @@ function cleanItems(arr){
   arr.forEach(function(it){
     if (!it || typeof it !== 'object') return;
     var st = it.status === 'wishlist' ? 'wishlist' : 'tengo';
-    if (it.manual) {
+    if (it.scento) {
+      var sname = String(it.name || '').trim().slice(0, 120);
+      if (!sname) return;
+      var sid = (typeof it.id === 'string' && MANUAL_ID_RE.test(it.id)) ? it.id : ('s-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7));
+      if (seen[sid] || has(BY_ID, sid)) sid = 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      while (seen[sid]) sid = 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      seen[sid] = 1;
+      var pyr = null;
+      if (it.pyramid && typeof it.pyramid === 'object') {
+        var top = cleanStrArr(it.pyramid.top, 25, 60);
+        var heart = cleanStrArr(it.pyramid.heart, 25, 60);
+        var base = cleanStrArr(it.pyramid.base, 25, 60);
+        if (top.length || heart.length || base.length) pyr = { top: top, heart: heart, base: base };
+      }
+      var flatNotes = cleanStrArr(it.notes, 35, 60);
+      out.push({
+        id: sid,
+        scento: true,
+        brand: String(it.brand || '').trim().slice(0, 80),
+        name: sname,
+        concentration: String(it.concentration || '').trim().slice(0, 60),
+        family: String(it.family || '').trim().slice(0, 80),
+        subfamily: String(it.subfamily || '').trim().slice(0, 80),
+        pyramid: pyr,
+        notes: flatNotes,
+        character: String(it.character || '').trim().slice(0, 500),
+        seasons: cleanTokenArr(it.seasons, TR_SEASON),
+        hours: cleanTokenArr(it.hours, TR_HOUR),
+        scentoUrl: safeScentoUrl(it.scentoUrl),
+        scentoLabel: String(it.scentoLabel || '').trim().slice(0, 140),
+        cite: SCENTO_CITE,
+        img: safeImg(it.img),
+        status: st
+      });
+    } else if (it.manual) {
       var name = String(it.name || '').trim().slice(0, 120);
       if (!name) return;
       var id = (typeof it.id === 'string' && MANUAL_ID_RE.test(it.id)) ? it.id : newManualId();
@@ -295,7 +579,39 @@ function cleanItems(arr){
   return out;
 }
 function findItem(id){ for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i]; return null; }
+function scentoMetaStr(it){
+  var parts = [];
+  if (it.concentration) parts.push(trConc(it.concentration));
+  if (it.family) parts.push(trFamily(it.family));
+  if (it.subfamily && trFamily(it.subfamily) !== trFamily(it.family)) parts.push(trFamily(it.subfamily));
+  return parts.length ? parts.join(' · ') : 'Ficha de Scento';
+}
 function info(it){
+  if (it.scento) {
+    return {
+      id: it.id,
+      scento: true,
+      brand: it.brand || 'Sin marca',
+      name: it.name,
+      img: it.img,
+      concentration: it.concentration,
+      family: it.family,
+      subfamily: it.subfamily,
+      pyramid: it.pyramid,
+      notes: it.notes,
+      character: it.character,
+      seasonsArr: it.seasons || [],
+      hoursArr: it.hours || [],
+      scentoUrl: it.scentoUrl,
+      scentoLabel: it.scentoLabel,
+      cite: it.cite || SCENTO_CITE,
+      seasons: (it.seasons || []).join(' '),
+      shelf: shelfFromSeasons(it.seasons),
+      occs: [],
+      meta: scentoMetaStr(it),
+      gender: ''
+    };
+  }
   if (it.manual) return { id: it.id, brand: it.brand || 'Sin marca', name: it.name, img: it.img, manual: true, seasons: '', shelf: 'none', occs: [], meta: 'Agregado a mano', gender: '' };
   return has(BY_ID, it.id) ? BY_ID[it.id] : null;
 }
@@ -304,7 +620,7 @@ function displayName(p){
   if (p.brand && norm(n).indexOf(norm(p.brand)) === 0) n = n.slice(p.brand.length).trim() || n;
   return n;
 }
-function pic(p, cls){
+function pic(p){
   if (p.img) return '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy">';
   var ini = esc(((p.brand || p.name || '?').trim()[0] || '?').toUpperCase());
   return '<div class="ph" aria-hidden="true">' + ini + '</div>';
@@ -318,7 +634,7 @@ function toast(msg){ var t = document.getElementById('toast'); t.textContent = m
 function setStatus(id, st, extra){
   var it = findItem(id);
   if (it) { it.status = st; }
-  else if (extra) { state.items.push(extra); }
+  else if (extra) { extra.status = st; state.items.push(extra); }
   else if (has(BY_ID, id)) { state.items.push({ id: id, status: st }); }
   save(); render(); refreshOpen();
 }
@@ -376,23 +692,208 @@ function resultRow(p){
       '<button type="button" class="sbtn wish' + (st === 'wishlist' ? ' on' : '') + '" data-set="' + esc(p.id) + '" data-st="wishlist" aria-pressed="' + (st === 'wishlist') + '">' + (st === 'wishlist' ? '✓ Wishlist' : 'Wishlist') + '</button>' +
     '</div></div>';
 }
+
+// ---------- Scento API ----------
+var scentoSearchCache = Object.create(null);
+var scentoDetailCache = Object.create(null);
+var scentoTimers = Object.create(null);
+var scentoSeq = Object.create(null);
+var scentoPreview = null;
+var pendingScentoImg = null;
+
+function scentoRowHtml(m){
+  var slug = m.slug;
+  var sid = scentoItemId(slug);
+  var it = findItem(sid);
+  var st = it ? it.status : null;
+  var ini = esc(((m.house || m.name || '?').trim()[0] || '?').toUpperCase());
+  var fam = m.family ? trFamily(m.family) : '';
+  return '<div class="res" data-scento-slug="' + esc(slug) + '">' +
+    '<button type="button" class="res-pic" data-scento-open="' + esc(slug) + '" aria-label="Ver ficha de ' + esc(m.name) + '"><div class="ph" aria-hidden="true">' + ini + '</div></button>' +
+    '<div class="res-info"><div class="res-brand">' + esc(m.house || '') + '</div>' +
+    '<button type="button" class="res-name" data-scento-open="' + esc(slug) + '">' + esc(m.name) + '</button>' +
+    '<div class="res-meta">' + esc(fam || 'Perfume en Scento') + '</div></div>' +
+    '<div class="res-actions">' +
+      '<button type="button" class="sbtn' + (st === 'tengo' ? ' on' : '') + '" data-scento-add="' + esc(slug) + '" data-st="tengo">' + (st === 'tengo' ? '✓ Tengo' : 'Tengo') + '</button>' +
+      '<button type="button" class="sbtn wish' + (st === 'wishlist' ? ' on' : '') + '" data-scento-add="' + esc(slug) + '" data-st="wishlist">' + (st === 'wishlist' ? '✓ Wishlist' : 'Wishlist') + '</button>' +
+    '</div></div>';
+}
+
+function renderScentoMatches(box, q, matches){
+  if (!box) return;
+  if (!matches.length) {
+    box.innerHTML = '<div class="scento-box"><div class="scento-head"><h4>Scento</h4><span class="scento-tag">API externa</span></div>' +
+      '<div class="scento-note">Tampoco encontramos “' + esc(q) + '” en Scento. <button type="button" class="linkbtn" data-manual-prefill="' + esc(q) + '">Agregalo a mano</button></div></div>';
+    return;
+  }
+  box.innerHTML = '<div class="scento-box"><div class="scento-head"><h4>Resultados en Scento</h4><span class="scento-tag">' + matches.length + ' encontrados</span></div>' +
+    '<div class="results">' + matches.map(scentoRowHtml).join('') + '</div>' +
+    '<div class="scento-note">Al elegir uno se guarda su ficha localmente y podés subir tu propia foto. Fuente: ' + esc(SCENTO_CITE) + '.</div></div>';
+}
+
+function fetchScentoSearch(q, boxId, immediate){
+  var trimmed = String(q || '').trim();
+  var box = document.getElementById(boxId);
+  if (!box) return;
+  if (trimmed.length < 2) { box.innerHTML = ''; return; }
+  clearTimeout(scentoTimers[boxId]);
+  var run = function(){
+    var target = document.getElementById(boxId);
+    if (!target) return;
+    var key = norm(trimmed);
+    if (has(scentoSearchCache, key)) {
+      renderScentoMatches(target, trimmed, scentoSearchCache[key]);
+      return;
+    }
+    var seq = (scentoSeq[boxId] || 0) + 1;
+    scentoSeq[boxId] = seq;
+    target.innerHTML = '<div class="scento-box"><div class="scento-note">Buscando “' + esc(trimmed) + '” en Scento…</div></div>';
+    fetch(SCENTO_API + '/search?q=' + encodeURIComponent(trimmed) + '&kind=perfume')
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(data){
+        if (scentoSeq[boxId] !== seq) return;
+        var cur = document.getElementById(boxId);
+        if (!cur) return;
+        var raw = (data && data.detail && Array.isArray(data.detail.matches)) ? data.detail.matches : [];
+        var seenSlug = Object.create(null);
+        var matches = [];
+        for (var i = 0; i < raw.length && matches.length < 8; i++) {
+          var m = raw[i];
+          if (!m || m.kind !== 'perfume' || typeof m.name !== 'string') continue;
+          var slug = scentoSlugFromPage(m.page);
+          if (!slug || seenSlug[slug]) continue;
+          seenSlug[slug] = 1;
+          matches.push({
+            slug: slug,
+            name: m.name.trim().slice(0, 120),
+            house: typeof m.house === 'string' ? m.house.trim().slice(0, 80) : '',
+            family: typeof m.family === 'string' ? m.family.trim().slice(0, 80) : ''
+          });
+        }
+        scentoSearchCache[key] = matches;
+        renderScentoMatches(cur, trimmed, matches);
+      })
+      .catch(function(){
+        if (scentoSeq[boxId] !== seq) return;
+        var cur = document.getElementById(boxId);
+        if (!cur) return;
+        cur.innerHTML = '<div class="scento-box"><div class="scento-note">No pudimos consultar Scento en este momento. ' +
+          '<button type="button" class="linkbtn" data-scento-retry="' + esc(boxId) + '" data-scento-q="' + esc(trimmed) + '">Reintentar</button> · ' +
+          '<button type="button" class="linkbtn" data-manual-prefill="' + esc(trimmed) + '">Agregalo a mano</button></div></div>';
+      });
+  };
+  if (immediate) run(); else scentoTimers[boxId] = setTimeout(run, 380);
+}
+
+function buildScentoRecord(slug, data, st){
+  var det = (data && data.detail) || {};
+  var sp = (data && data.scento_page) || {};
+  var pyr = null;
+  if (det.pyramid && typeof det.pyramid === 'object') {
+    var top = cleanStrArr(det.pyramid.top, 25, 60);
+    var heart = cleanStrArr(det.pyramid.heart, 25, 60);
+    var base = cleanStrArr(det.pyramid.base, 25, 60);
+    if (top.length || heart.length || base.length) pyr = { top: top, heart: heart, base: base };
+  }
+  var flatNotes = cleanStrArr(det.notes, 35, 60);
+  var wears = (det.wears && typeof det.wears === 'object') ? det.wears : {};
+  var scentoUrl = safeScentoUrl(sp.url) || safeScentoUrl('https://www.scento.com/es/perfumes/' + encodeURIComponent(slug));
+  return {
+    id: scentoItemId(slug),
+    scento: true,
+    brand: String(det.house || '').trim().slice(0, 80),
+    name: String(det.name || slug).trim().slice(0, 120),
+    concentration: String(det.concentration || '').trim().slice(0, 60),
+    family: String(det.family || '').trim().slice(0, 80),
+    subfamily: String(det.subfamily || '').trim().slice(0, 80),
+    pyramid: pyr,
+    notes: flatNotes,
+    character: String(det.character || '').trim().slice(0, 500),
+    seasons: cleanTokenArr(wears.seasons, TR_SEASON),
+    hours: cleanTokenArr(wears.hours, TR_HOUR),
+    scentoUrl: scentoUrl,
+    scentoLabel: String(sp.label || '').trim().slice(0, 140),
+    cite: SCENTO_CITE,
+    img: null,
+    status: st === 'wishlist' ? 'wishlist' : 'tengo'
+  };
+}
+
+function fetchScentoDetail(slug){
+  if (has(scentoDetailCache, slug)) return Promise.resolve(scentoDetailCache[slug]);
+  return fetch(SCENTO_API + '/perfumes/' + encodeURIComponent(slug) + '?lang=es')
+    .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function(data){
+      if (!data || !data.detail || !data.detail.name) throw new Error('invalid');
+      scentoDetailCache[slug] = data;
+      return data;
+    });
+}
+
+function addFromScento(slug, st, btn){
+  var sid = scentoItemId(slug);
+  var existing = findItem(sid);
+  if (existing) {
+    setStatus(sid, st);
+    toast(displayName(info(existing)) + ' → ' + (st === 'wishlist' ? 'Wishlist' : 'Tengo'));
+    openFicha(sid);
+    return;
+  }
+  if (btn) btn.disabled = true;
+  fetchScentoDetail(slug).then(function(data){
+    var rec = buildScentoRecord(slug, data, st);
+    if (scentoPreview && scentoPreview.id === rec.id && pendingScentoImg) {
+      rec.img = pendingScentoImg;
+      pendingScentoImg = null;
+    }
+    scentoPreview = null;
+    state.items.push(rec);
+    save(); render();
+    toast('Agregado desde Scento a ' + (st === 'wishlist' ? 'Wishlist' : 'Tengo') + ': ' + rec.name);
+    openFicha(rec.id);
+  }).catch(function(){
+    if (btn) btn.disabled = false;
+    toast('No se pudo cargar la ficha desde Scento. Probá de nuevo o agregalo a mano.');
+  });
+}
+
+function openScentoPreview(slug){
+  var sid = scentoItemId(slug);
+  if (findItem(sid)) { openFicha(sid); return; }
+  pendingScentoImg = null;
+  dbody.innerHTML = '<p class="add-intro">Cargando ficha desde Scento…</p>';
+  showDrawer('ficha', 'Ficha · Scento');
+  fetchScentoDetail(slug).then(function(data){
+    var rec = buildScentoRecord(slug, data, 'tengo');
+    scentoPreview = rec;
+    openId = rec.id;
+    renderFicha(rec.id, false);
+  }).catch(function(){
+    dbody.innerHTML = '<div class="na">No se pudo cargar esta ficha desde Scento en este momento. Podés intentarlo de nuevo o agregar el perfume a mano.</div>';
+  });
+}
+
 var SEARCH_LIMIT = 24;
-function resultsHtml(q){
+function resultsHtml(q, scentoBoxId){
   var list = searchCatalog(q);
   var h = '';
   if (!norm(q)) {
-    h += '<div class="res-meta" style="margin:0 2px 6px">Escribí una marca o un nombre para buscar entre los ' + CATALOG.length + ' perfumes.</div>';
-    return h;
+    h += '<div class="res-meta" style="margin:0 2px 6px">Escribí una marca o un nombre para buscar entre los ' + CATALOG.length + ' perfumes (y si no está, buscamos en Scento).</div>';
+    return { html: h, autoScento: false };
   }
-  h += '<div class="res-meta" style="margin:0 2px 6px">' + (list.length ? list.length + (list.length === 1 ? ' resultado' : ' resultados') : '') + '</div>';
+  h += '<div class="res-meta" style="margin:0 2px 6px">' + (list.length ? list.length + (list.length === 1 ? ' resultado en el catálogo' : ' resultados en el catálogo') : '') + '</div>';
   if (!list.length) {
-    h += '<div class="res-none">No encontramos “' + esc(q) + '” en el catálogo.<br><button type="button" class="linkbtn" data-manual-prefill="' + esc(q) + '">Agregalo a mano</button></div>';
+    h += '<div class="res-none">No encontramos “' + esc(q) + '” en el catálogo de ' + CATALOG.length + ' perfumes.<br><button type="button" class="linkbtn" data-manual-prefill="' + esc(q) + '">Agregalo a mano</button></div>';
+    h += '<div id="' + esc(scentoBoxId) + '"></div>';
+    return { html: h, autoScento: true };
   } else {
     var shown = list.slice(0, SEARCH_LIMIT);
     h += '<div class="results">' + shown.map(resultRow).join('') + '</div>';
     if (list.length > SEARCH_LIMIT) h += '<div class="res-meta" style="margin:8px 2px 0">Mostrando ' + SEARCH_LIMIT + ' de ' + list.length + '. Afiná la búsqueda para ver el resto.</div>';
+    h += '<div class="scento-trigger">¿Buscás otro? <button type="button" class="linkbtn" data-scento-retry="' + esc(scentoBoxId) + '" data-scento-q="' + esc(q) + '">Buscar “' + esc(q) + '” en Scento</button></div>';
+    h += '<div id="' + esc(scentoBoxId) + '"></div>';
+    return { html: h, autoScento: false };
   }
-  return h;
 }
 
 // ---------- main render ----------
@@ -402,6 +903,7 @@ var SEASON_GROUPS = [
   { key: 'cold', title: 'Otoño · Invierno', icon: '🍂' },
   { key: 'none', title: 'Sin estación definida', icon: '❔' }
 ];
+var SEASON_LABELS = { warm: 'Primavera-verano', versatile: 'Todo el año', cold: 'Otoño-invierno' };
 function seasonKey(p){ var s = p.shelf; return (s === 'warm' || s === 'cold' || s === 'versatile') ? s : 'none'; }
 
 function visibleItems(){
@@ -409,6 +911,7 @@ function visibleItems(){
   return state.items.filter(function(it){
     if (ui.status !== 'all' && it.status !== ui.status) return false;
     var p = info(it);
+    if (!p) return false;
     if (ui.season !== 'all' && seasonKey(p) !== ui.season) return false;
     if (ui.occ !== 'all' && (p.occs || []).indexOf(ui.occ) < 0) return false;
     if (q) {
@@ -457,36 +960,141 @@ function emptyHero(){
   var sugg = ['Khamrah', 'Sauvage', 'Aventus', 'Hawas', 'Fakhar Rose', '9PM'];
   return '<section class="hero" id="emptyHero">' +
     '<h1>Tu estantería está vacía</h1>' +
-    '<p>Buscá un perfume en el catálogo y marcalo como <b>Tengo</b> o <b>Wishlist</b> para sumarlo a tu estantería.</p>' +
+    '<p>Buscá un perfume en el catálogo y marcalo como <b>Tengo</b> o <b>Wishlist</b> para sumarlo a tu estantería. Si no está, buscamos automáticamente en Scento.</p>' +
     '<div class="bigsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
     '<input id="heroq" type="search" placeholder="Marca o nombre, ej. Khamrah" autocomplete="off" aria-label="Buscar perfume para agregar"></div>' +
     '<div class="chips">' + sugg.map(function(s){ return '<button type="button" class="chip" data-suggest="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>' +
     '<div class="results-wrap hero-results" id="heroResults"></div>' +
-    '<div class="manual-link">¿No está en el catálogo? <button type="button" class="linkbtn" data-manual-prefill="">Agregalo a mano</button></div>' +
+    '<div class="manual-link"><button type="button" class="linkbtn" data-tab="catalog">Recorrer los ' + CATALOG.length + ' perfumes del catálogo</button> · <button type="button" class="linkbtn" data-manual-prefill="">Agregar uno a mano</button></div>' +
     '</section>';
+}
+
+function renderHeroResults(q){
+  var box = document.getElementById('heroResults');
+  if (!box) return;
+  if (!q) {
+    box.innerHTML = '<div class="results" style="margin-top:14px">' + CATALOG.slice(0, 6).map(resultRow).join('') + '</div><div class="res-meta" style="text-align:center;margin-top:8px">Algunos del catálogo · hay ' + CATALOG.length + ' en total</div>';
+    return;
+  }
+  var res = resultsHtml(q, 'heroScento');
+  box.innerHTML = res.html;
+  if (res.autoScento) fetchScentoSearch(q, 'heroScento', false);
+}
+
+// ---------- Full Catalog View ----------
+function filterCatalogList(){
+  var list = norm(catUi.q) ? searchCatalog(catUi.q) : CATALOG.slice();
+  return list.filter(function(p){
+    if (catUi.brand !== 'all' && p.brand !== catUi.brand) return false;
+    if (catUi.gender !== 'all' && p.gender !== catUi.gender) return false;
+    if (catUi.season !== 'all' && seasonKey(p) !== catUi.season) return false;
+    if (catUi.occ !== 'all' && (p.occs || []).indexOf(catUi.occ) < 0) return false;
+    return true;
+  });
+}
+function catCardHtml(p){
+  var it = findItem(p.id);
+  var st = it ? it.status : null;
+  var sLbl = SEASON_LABELS[seasonKey(p)] || '';
+  return '<article class="cat-card">' +
+    '<button type="button" class="cat-open" data-open="' + esc(p.id) + '">' +
+      '<span class="cat-pic">' + pic(p) + '</span>' +
+      '<span class="res-brand">' + esc(p.brand) + '</span>' +
+      '<span class="cat-name">' + esc(displayName(p)) + '</span>' +
+      '<span class="cat-meta">' + esc(p.meta || '') + '</span>' +
+      '<span class="cat-tags">' + (p.gender ? '<span class="cat-tag">' + esc(p.gender) + '</span>' : '') + (sLbl ? '<span class="cat-tag">' + esc(sLbl) + '</span>' : '') + '</span>' +
+    '</button>' +
+    '<div class="cat-actions">' +
+      '<button type="button" class="sbtn' + (st === 'tengo' ? ' on' : '') + '" data-set="' + esc(p.id) + '" data-st="tengo" aria-pressed="' + (st === 'tengo') + '">' + (st === 'tengo' ? '✓ Tengo' : 'Tengo') + '</button>' +
+      '<button type="button" class="sbtn wish' + (st === 'wishlist' ? ' on' : '') + '" data-set="' + esc(p.id) + '" data-st="wishlist" aria-pressed="' + (st === 'wishlist') + '">' + (st === 'wishlist' ? '✓ Wishlist' : 'Wishlist') + '</button>' +
+    '</div></article>';
+}
+function renderCatalogResults(){
+  var wrap = document.getElementById('catResults');
+  var cnt = document.getElementById('catCount');
+  if (!wrap) return;
+  var list = filterCatalogList();
+  if (cnt) cnt.textContent = list.length + ' de ' + CATALOG.length + ' perfumes';
+  if (!list.length) {
+    var q = catUi.q.trim();
+    var h = '<div class="res-none" style="margin-top:16px">No hay perfumes del catálogo que coincidan con esos filtros.';
+    if (q) h += '<br><button type="button" class="linkbtn" data-manual-prefill="' + esc(q) + '">Agregalo a mano</button>';
+    h += '</div>';
+    if (q) h += '<div id="catScento"></div>';
+    wrap.innerHTML = h;
+    if (q) fetchScentoSearch(q, 'catScento', false);
+    return;
+  }
+  var shown = list.slice(0, catUi.limit);
+  var out = '<div class="cat-grid">' + shown.map(catCardHtml).join('') + '</div>';
+  if (list.length > catUi.limit) {
+    var rem = list.length - catUi.limit;
+    out += '<div class="cat-more"><span class="res-meta">Mostrando ' + shown.length + ' de ' + list.length + '</span>' +
+      '<button type="button" class="tbtn" id="catMoreBtn">Ver más (' + Math.min(48, rem) + ')</button>' +
+      '<button type="button" class="tbtn" id="catAllBtn">Ver todos (' + list.length + ')</button></div>';
+  }
+  if (norm(catUi.q)) {
+    out += '<div class="scento-trigger">¿No aparece el que buscás? <button type="button" class="linkbtn" data-scento-retry="catScento" data-scento-q="' + esc(catUi.q.trim()) + '">Buscar “' + esc(catUi.q.trim()) + '” en Scento</button></div><div id="catScento"></div>';
+  }
+  wrap.innerHTML = out;
+}
+function renderCatalogView(){
+  var main = document.getElementById('main');
+  var hasFilters = catUi.q || catUi.brand !== 'all' || catUi.gender !== 'all' || catUi.season !== 'all' || catUi.occ !== 'all';
+  var brandOpts = '<option value="all">Todas las marcas (' + BRAND_LIST.length + ')</option>' +
+    BRAND_LIST.map(function(b){ return '<option value="' + esc(b.name) + '"' + (catUi.brand === b.name ? ' selected' : '') + '>' + esc(b.name) + ' (' + b.n + ')</option>'; }).join('');
+  var h = '<section class="cat-panel">' +
+    '<div class="cat-head"><h1>Catálogo completo</h1><span class="cat-count" id="catCount"></span></div>' +
+    '<div class="cat-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+    '<input id="catq" type="search" placeholder="Buscar por marca, nombre o alias..." autocomplete="off" aria-label="Buscar en el catálogo completo" value="' + esc(catUi.q) + '"></div>' +
+    '<div class="filters"><span class="lbl">Marca:</span><select id="catBrand" class="fselect" aria-label="Filtrar por marca">' + brandOpts + '</select>' +
+      '<span class="lbl" style="margin-left:6px">Género:</span>' +
+      [['all', 'Todos'], ['Hombre', 'Hombre'], ['Unisex', 'Unisex'], ['Mujer', 'Mujer']].map(function(x){
+        return '<button type="button" class="fchip' + (catUi.gender === x[0] ? ' on' : '') + '" data-cat-gender="' + x[0] + '">' + x[1] + '</button>';
+      }).join('') + '</div>' +
+    '<div class="filters"><span class="lbl">Estación:</span>' +
+      [['all', 'Todas'], ['warm', 'Primavera-verano'], ['versatile', 'Todo el año'], ['cold', 'Otoño-invierno']].map(function(x){
+        return '<button type="button" class="fchip' + (catUi.season === x[0] ? ' on' : '') + '" data-cat-season="' + x[0] + '">' + x[1] + '</button>';
+      }).join('') + '</div>' +
+    '<div class="filters"><span class="lbl">Ocasión:</span>' +
+      [['all', 'Todas'], ['Trabajo y día', 'Trabajo y día'], ['Citas', 'Citas'], ['Salidas con amigos', 'Salidas con amigos'], ['Ocasiones especiales', 'Ocasiones especiales']].map(function(x){
+        return '<button type="button" class="fchip' + (catUi.occ === x[0] ? ' on' : '') + '" data-cat-occ="' + esc(x[0]) + '">' + esc(x[1]) + '</button>';
+      }).join('') +
+      (hasFilters ? '<button type="button" class="linkbtn" id="catClearBtn" style="margin-left:8px;font-size:12.5px">Limpiar filtros</button>' : '') +
+    '</div></section><div id="catResults"></div>';
+  main.innerHTML = h;
+  renderCatalogResults();
 }
 
 function renderPills(){
   var n = state.items.length, t = state.items.filter(function(i){ return i.status === 'tengo'; }).length, w = n - t;
+  var isCat = ui.tab === 'catalog';
+  document.querySelectorAll('[data-tab]').forEach(function(b){
+    var on = b.dataset.tab === ui.tab;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.coll-only').forEach(function(el){ el.classList.toggle('hide', isCat); });
   document.getElementById('statusPills').innerHTML =
     '<button type="button" class="pill' + (ui.status === 'all' ? ' on' : '') + '" data-status="all">Todos (' + n + ')</button>' +
     '<button type="button" class="pill' + (ui.status === 'tengo' ? ' on' : '') + '" data-status="tengo">Tengo (' + t + ')</button>' +
     '<button type="button" class="pill' + (ui.status === 'wishlist' ? ' on' : '') + '" data-status="wishlist">Wishlist (' + w + ')</button>';
-  document.getElementById('collSearchWrap').style.display = n ? '' : 'none';
+  document.getElementById('collSearchWrap').style.display = (!isCat && n) ? '' : 'none';
 }
 
 var lastCols = 0;
-window.addEventListener('resize', function(){ if (shelfCols() !== lastCols) { lastCols = shelfCols(); render(); } });
+window.addEventListener('resize', function(){ if (shelfCols() !== lastCols) { lastCols = shelfCols(); if (ui.tab === 'collection') render(); } });
 function render(){
   lastCols = shelfCols();
   var ae = document.activeElement;
-  var keepFocus = ae && ae.id === 'collq';
-  var caret = keepFocus ? ae.selectionStart : null;
+  var keepId = (ae && (ae.id === 'collq' || ae.id === 'catq')) ? ae.id : null;
+  var caret = keepId ? ae.selectionStart : null;
   renderMain();
-  if (keepFocus) { var c = document.getElementById('collq'); if (c) { c.focus(); try { c.setSelectionRange(caret, caret); } catch (e) {} } }
+  if (keepId) { var c = document.getElementById(keepId); if (c) { c.focus(); try { c.setSelectionRange(caret, caret); } catch (e) {} } }
 }
 function renderMain(){
   renderPills();
+  if (ui.tab === 'catalog') { renderCatalogView(); return; }
   var main = document.getElementById('main');
   if (!state.items.length) {
     var prev = document.getElementById('heroq');
@@ -494,7 +1102,7 @@ function renderMain(){
     main.innerHTML = emptyHero();
     var hq = document.getElementById('heroq');
     hq.value = keep;
-    document.getElementById('heroResults').innerHTML = keep ? resultsHtml(keep) : '<div class="results" style="margin-top:14px">' + CATALOG.slice(0, 6).map(resultRow).join('') + '</div><div class="res-meta" style="text-align:center;margin-top:8px">Algunos del catálogo · hay ' + CATALOG.length + ' en total</div>';
+    renderHeroResults(keep);
     return;
   }
   var items = visibleItems();
@@ -539,13 +1147,11 @@ function closeDrawer(){
   drawer.classList.remove('on'); backdrop.classList.remove('on');
   drawer.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-  openId = null; drawerMode = null;
+  openId = null; drawerMode = null; scentoPreview = null; pendingScentoImg = null;
 }
 function refreshOpen(){
   if (drawerMode === 'ficha' && openId) renderFicha(openId, true);
   if (drawerMode === 'add') renderAddResults();
-  var hq = document.getElementById('heroq');
-  if (hq && state.items.length === 0) { /* re-rendered */ }
 }
 
 function opsHtml(ops){
@@ -555,26 +1161,72 @@ function opsHtml(ops){
     return '<div class="op"><span class="op-who ' + esc(o.cls) + '">' + esc(o.who) + '</span><span><span class="op-text">' + esc(o.text) + '</span>' + (links ? '<span class="op-links">' + links + '</span>' : '') + '</span></div>';
   }).join('') + '</div>';
 }
-function manageHtml(id){
+function manageHtml(id, isScentoPreview){
   var it = findItem(id);
   var st = it ? it.status : null;
+  var attr = isScentoPreview ? 'data-scento-save' : 'data-set';
   var h = '<div class="manage"><span class="ml">' + (st ? (st === 'tengo' ? 'En tu colección: Tengo' : 'En tu colección: Wishlist') : 'Todavía no está en tu colección') + '</span>' +
-    '<button type="button" class="sbtn' + (st === 'tengo' ? ' on' : '') + '" data-set="' + esc(id) + '" data-st="tengo">Tengo</button>' +
-    '<button type="button" class="sbtn wish' + (st === 'wishlist' ? ' on' : '') + '" data-set="' + esc(id) + '" data-st="wishlist">Wishlist</button>';
+    '<button type="button" class="sbtn' + (st === 'tengo' ? ' on' : '') + '" ' + attr + '="' + esc(id) + '" data-st="tengo">Tengo</button>' +
+    '<button type="button" class="sbtn wish' + (st === 'wishlist' ? ' on' : '') + '" ' + attr + '="' + esc(id) + '" data-st="wishlist">Wishlist</button>';
   if (st) h += '<button type="button" class="sbtn danger" data-remove="' + esc(id) + '">Quitar</button>';
+  return h + '</div>';
+}
+function scentoPyramidHtml(p){
+  var h = '';
+  if (p.pyramid && ((p.pyramid.top && p.pyramid.top.length) || (p.pyramid.heart && p.pyramid.heart.length) || (p.pyramid.base && p.pyramid.base.length))) {
+    h += '<h3>Pirámide olfativa</h3>';
+    var lvls = [['Notas de salida', p.pyramid.top], ['Notas de corazón', p.pyramid.heart], ['Notas de fondo', p.pyramid.base]];
+    lvls.forEach(function(lv){
+      if (!lv[1] || !lv[1].length) return;
+      h += '<div class="pyr-lvl"><div class="pyr-t">' + lv[0] + '</div><div class="notes">' +
+        lv[1].map(function(n){ return '<span class="note">' + esc(trNote(n)) + '</span>'; }).join('') + '</div></div>';
+    });
+  } else if (p.notes && p.notes.length) {
+    h += '<h3>Notas</h3><div class="notes">' + p.notes.map(function(n){ return '<span class="note">' + esc(trNote(n)) + '</span>'; }).join('') + '</div>';
+  }
+  return h;
+}
+function scentoWearHtml(p){
+  var sArr = p.seasonsArr || [];
+  var hArr = p.hoursArr || [];
+  if (!sArr.length && !hArr.length) return '';
+  var h = '<h3>Cuándo usarlo</h3><div class="occs">';
+  if (sArr.length) {
+    h += '<span class="occs-h">Estaciones:</span>' + sArr.map(function(s){ return '<span class="occ">' + esc(trSeason(s)) + '</span>'; }).join('');
+  }
+  if (hArr.length) {
+    h += '<span class="occs-h" style="margin-left:6px">Horario:</span>' + hArr.map(function(x){ return '<span class="occ">' + esc(trHour(x)) + '</span>'; }).join('');
+  }
   return h + '</div>';
 }
 function renderFicha(id, keepScroll){
   var it = findItem(id);
-  var p = it ? info(it) : (has(BY_ID, id) ? BY_ID[id] : null);
+  var isPreview = !it && scentoPreview && scentoPreview.id === id;
+  var p = it ? info(it) : (isPreview ? info(scentoPreview) : (has(BY_ID, id) ? BY_ID[id] : null));
   if (!p) return;
+  if (isPreview && pendingScentoImg) p.img = pendingScentoImg;
   var top = keepScroll ? dbody.scrollTop : 0;
   openId = id;
   var h = '<div class="d-hero">' + pic(p) + '<div><div class="d-brand">' + esc(p.brand) + '</div><h2 id="dtitle">' + esc(displayName(p)) + '</h2>' +
     '<div class="d-meta">' + esc(p.meta || '') + (p.gender ? ' · ' + esc(p.gender) : '') + '</div>' +
     (p.rating ? '<div class="d-rating">' + p.rating + '</div>' : '') + '</div></div>';
-  h += manageHtml(id);
-  if (p.manual) {
+  h += manageHtml(id, isPreview);
+  if (p.scento || p.manual) {
+    h += '<div class="photo-bar"><span class="pl">Foto del frasco (opcional)</span>' +
+      '<input type="file" id="fichaPhoto" accept="image/*" hidden>' +
+      '<button type="button" class="tbtn" id="fichaPhotoBtn">' + (p.img ? 'Cambiar foto' : 'Subir foto') + '</button>' +
+      (p.img ? '<button type="button" class="sbtn danger" id="fichaPhotoRm">Quitar foto</button>' : '') + '</div>';
+  }
+  if (p.scento) {
+    if (p.character) h += '<h3>Descripción</h3><div class="perf">' + esc(p.character) + '</div>';
+    h += scentoPyramidHtml(p);
+    h += scentoWearHtml(p);
+    var safeUrl = safeScentoUrl(p.scentoUrl);
+    h += '<div class="scento-cite">';
+    if (safeUrl) h += '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(p.scentoLabel || (p.name + ' en Scento')) + ' ↗</a>';
+    h += '<span>Fuente: ' + esc(SCENTO_CITE) + '</span></div>';
+    h += '<h3>Qué dicen los canales</h3><div class="na">Este perfume se agregó desde Scento y todavía no tiene opiniones de los canales.</div>';
+  } else if (p.manual) {
     h += '<h3>Ficha</h3><div class="na">Este perfume lo agregaste a mano, así que no tiene ficha del catálogo. Todavía no hay opiniones de los canales.</div>';
   } else {
     h += p.base || '';
@@ -599,7 +1251,7 @@ function manualFormHtml(prefill){
 var manualImg = null;
 function openAdd(prefillManual, focusManual){
   manualImg = null;
-  dbody.innerHTML = '<p class="add-intro">Buscá en el catálogo (' + CATALOG.length + ' perfumes) y tocá <b>Tengo</b> o <b>Wishlist</b>.</p>' +
+  dbody.innerHTML = '<p class="add-intro">Buscá en el catálogo (' + CATALOG.length + ' perfumes) y tocá <b>Tengo</b> o <b>Wishlist</b>. Si no aparece, buscamos en Scento automáticamente.</p>' +
     '<div class="bigsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
     '<input id="addq" type="search" placeholder="Marca o nombre" autocomplete="off" aria-label="Buscar perfume en el catálogo" value="' + esc(addQuery) + '"></div>' +
     '<div id="addResults" style="margin-top:12px"></div>' + manualFormHtml(prefillManual || '');
@@ -611,7 +1263,9 @@ function openAdd(prefillManual, focusManual){
 function renderAddResults(){
   var box = document.getElementById('addResults'); if (!box) return;
   var q = document.getElementById('addq'); addQuery = q ? q.value : addQuery;
-  box.innerHTML = resultsHtml(addQuery);
+  var res = resultsHtml(addQuery, 'addScento');
+  box.innerHTML = res.html;
+  if (res.autoScento) fetchScentoSearch(addQuery, 'addScento', false);
 }
 
 function downscale(file, cb){
@@ -676,11 +1330,23 @@ function importJson(file){
 document.addEventListener('click', function(e){
   var t = e.target.closest('button, a');
   if (!t) return;
+  if (t.dataset.tab) { ui.tab = t.dataset.tab; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.open) { openFicha(t.dataset.open); return; }
+  if (t.dataset.scentoOpen) { openScentoPreview(t.dataset.scentoOpen); return; }
+  if (t.dataset.scentoAdd) { addFromScento(t.dataset.scentoAdd, t.dataset.st, t); return; }
+  if (t.dataset.scentoSave && scentoPreview && scentoPreview.id === t.dataset.scentoSave) {
+    var rec = Object.assign({}, scentoPreview, { status: t.dataset.st === 'wishlist' ? 'wishlist' : 'tengo', img: pendingScentoImg || scentoPreview.img || null });
+    scentoPreview = null; pendingScentoImg = null;
+    state.items.push(rec);
+    save(); render();
+    toast('Agregado desde Scento a ' + (rec.status === 'wishlist' ? 'Wishlist' : 'Tengo') + ': ' + rec.name);
+    renderFicha(rec.id, true);
+    return;
+  }
+  if (t.dataset.scentoRetry) { fetchScentoSearch(t.dataset.scentoQ || '', t.dataset.scentoRetry, true); return; }
   if (t.dataset.set) {
     var id = t.dataset.set, st = t.dataset.st;
     var cur = findItem(id);
-    if (cur && cur.status === st && drawerMode !== 'ficha') { /* already */ }
     setStatus(id, st);
     var p = cur ? info(cur) : (has(BY_ID, id) ? BY_ID[id] : null);
     toast((p ? displayName(p) : 'Perfume') + ' → ' + (st === 'wishlist' ? 'Wishlist' : 'Tengo'));
@@ -692,17 +1358,33 @@ document.addEventListener('click', function(e){
   if (t.dataset.layout) { ui.layout = t.dataset.layout; document.querySelectorAll('[data-layout]').forEach(function(b){ b.classList.toggle('on', b.dataset.layout === ui.layout); }); render(); return; }
   if (t.dataset.season) { ui.season = t.dataset.season; render(); return; }
   if (t.dataset.occ) { ui.occ = t.dataset.occ; render(); return; }
-  if (t.dataset.suggest) { var hq = document.getElementById('heroq'); if (hq) { hq.value = t.dataset.suggest; document.getElementById('heroResults').innerHTML = resultsHtml(hq.value); } return; }
+  if (t.dataset.catGender) { catUi.gender = t.dataset.catGender; catUi.limit = 48; renderCatalogView(); return; }
+  if (t.dataset.catSeason) { catUi.season = t.dataset.catSeason; catUi.limit = 48; renderCatalogView(); return; }
+  if (t.dataset.catOcc) { catUi.occ = t.dataset.catOcc; catUi.limit = 48; renderCatalogView(); return; }
+  if (t.id === 'catClearBtn') { catUi = { q: '', brand: 'all', gender: 'all', season: 'all', occ: 'all', limit: 48 }; renderCatalogView(); return; }
+  if (t.id === 'catMoreBtn') { catUi.limit += 48; renderCatalogResults(); return; }
+  if (t.id === 'catAllBtn') { catUi.limit = CATALOG.length; renderCatalogResults(); return; }
+  if (t.dataset.suggest) { var hq = document.getElementById('heroq'); if (hq) { hq.value = t.dataset.suggest; renderHeroResults(hq.value); } return; }
   if (t.hasAttribute('data-manual-prefill')) { openAdd(t.dataset.manualPrefill || '', true); return; }
   if (t.id === 'mTengo') { addManual('tengo'); return; }
   if (t.id === 'mWish') { addManual('wishlist'); return; }
+  if (t.id === 'mPhotoBtn') { var inp = document.getElementById('mPhoto'); if (inp) inp.click(); return; }
+  if (t.id === 'fichaPhotoBtn') { var finp = document.getElementById('fichaPhoto'); if (finp) finp.click(); return; }
+  if (t.id === 'fichaPhotoRm') {
+    var it = findItem(openId);
+    if (it) { it.img = null; save(); render(); renderFicha(openId, true); toast('Foto quitada'); }
+    else if (scentoPreview && scentoPreview.id === openId) { pendingScentoImg = null; scentoPreview.img = null; renderFicha(openId, true); toast('Foto quitada'); }
+    return;
+  }
 });
 document.addEventListener('input', function(e){
-  if (e.target.id === 'heroq') document.getElementById('heroResults').innerHTML = e.target.value ? resultsHtml(e.target.value) : resultsHtml('');
+  if (e.target.id === 'heroq') renderHeroResults(e.target.value);
   if (e.target.id === 'addq') renderAddResults();
-  if (e.target.id === 'collq') { ui.q = e.target.value; render(); var c = document.getElementById('collq'); }
+  if (e.target.id === 'collq') { ui.q = e.target.value; render(); }
+  if (e.target.id === 'catq') { catUi.q = e.target.value; catUi.limit = 48; renderCatalogResults(); }
 });
 document.addEventListener('change', function(e){
+  if (e.target.id === 'catBrand') { catUi.brand = e.target.value; catUi.limit = 48; renderCatalogView(); return; }
   if (e.target.id === 'mPhoto') {
     var f = e.target.files && e.target.files[0];
     var pv = document.getElementById('mPreview');
@@ -714,6 +1396,19 @@ document.addEventListener('change', function(e){
       pv.innerHTML = d ? '<img src="' + esc(d) + '" alt="Vista previa"><span>Foto lista</span>' : '<span>No se pudo leer la imagen.</span>';
     });
   }
+  if (e.target.id === 'fichaPhoto') {
+    var ff = e.target.files && e.target.files[0];
+    if (!ff || !openId) return;
+    downscale(ff, function(d){
+      if (!d) { toast('No se pudo leer la imagen.'); return; }
+      var it = findItem(openId);
+      if (it && (it.scento || it.manual)) {
+        it.img = d; save(); render(); renderFicha(openId, true); toast('Foto guardada');
+      } else if (scentoPreview && scentoPreview.id === openId) {
+        pendingScentoImg = d; renderFicha(openId, true); toast('Foto lista');
+      }
+    });
+  }
   if (e.target.id === 'importFile') {
     var file = e.target.files && e.target.files[0];
     if (file) importJson(file);
@@ -721,9 +1416,6 @@ document.addEventListener('change', function(e){
   }
 });
 document.getElementById('addBtn').addEventListener('click', function(){ addQuery = ''; openAdd('', false); });
-document.addEventListener('click', function(e){
-  if (e.target.id === 'mPhotoBtn') { var inp = document.getElementById('mPhoto'); if (inp) inp.click(); }
-});
 document.getElementById('exportBtn').addEventListener('click', exportJson);
 document.getElementById('importBtn').addEventListener('click', function(){ document.getElementById('importFile').click(); });
 document.getElementById('close').addEventListener('click', closeDrawer);
@@ -733,7 +1425,14 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && draw
 fetch('catalog.json').then(function(r){ if (!r.ok) throw new Error('catalog'); return r.json(); }).then(function(data){
   CATALOG = data;
   BY_ID = Object.create(null);
-  CATALOG.forEach(function(p){ BY_ID[p.id] = p; });
+  var bcounts = Object.create(null);
+  CATALOG.forEach(function(p){
+    BY_ID[p.id] = p;
+    if (p.brand) bcounts[p.brand] = (bcounts[p.brand] || 0) + 1;
+  });
+  BRAND_LIST = Object.keys(bcounts).sort(function(a, b){ return a.localeCompare(b, 'es'); }).map(function(k){ return { name: k, n: bcounts[k] }; });
+  var ctb = document.getElementById('catTabBtn');
+  if (ctb) ctb.textContent = 'Catálogo (' + CATALOG.length + ')';
   load();
   render();
 }).catch(function(){
