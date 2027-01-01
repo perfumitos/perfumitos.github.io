@@ -2,14 +2,14 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-TkFNLbbmIkzci9P+LlN8AHQdak7wftdg3ut4/MRndK4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://www.scento.com; font-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-oawbhK7mplx+OwQvHyQg89445msS5BXt7qsObmltpuM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://www.scento.com https://api.web3forms.com; font-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi colección de perfumes</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%2226%22 font-size=%2226%22>🧴</text></svg>">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#E4EBE1;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(237,243,235,.95);backdrop-filter:blur(8px);border-bottom:1px solid #D3DDD0}
 .topinner{max-width:1380px;margin:0 auto;padding:14px 28px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -199,7 +199,9 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
 .manual h3{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#7d857b;margin:12px 0 8px;font-weight:600}
 .field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
 .field label{font-size:12.5px;color:#4b5563}
-.field input[type=text]{border:1px solid #c9d6c4;background:#fff;border-radius:10px;padding:9px 11px;font-size:16px;outline:none}
+.field input[type=text],.field input[type=email],.field textarea{border:1px solid #c9d6c4;background:#fff;border-radius:10px;padding:9px 11px;font-size:16px;outline:none;color:#1f2937;width:100%}
+.field input[type=text]:focus,.field input[type=email]:focus,.field textarea:focus{border-color:#2f5d34}
+.field textarea{min-height:130px;resize:vertical;line-height:1.45}
 .field input[type=file]{font-size:13px}
 .filepick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .filepick-name{font-size:13px;color:#6b7280}
@@ -208,6 +210,33 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
 .msg{font-size:13px;margin-top:8px;color:#2f5d34}
 .msg.err{color:#9c2f1b}
 .foot{max-width:1380px;margin:0 auto;padding:0 28px 30px;font-size:12px;color:#6b7280;line-height:1.5}
+.info-panel{max-width:860px;margin:20px auto 0;display:flex;flex-direction:column;gap:16px}
+.info-card{background:#F4F7F2;border:1px solid #D3DDD0;border-radius:16px;padding:22px 24px}
+.info-card h1{margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-.3px;color:#1f2937}
+.info-card h2{margin:0 0 10px;font-size:17px;font-weight:600;color:#1f2937}
+.info-card p{margin:0 0 10px;font-size:14.5px;line-height:1.55;color:#374151}
+.info-card p:last-child{margin-bottom:0}
+.info-card a{color:#2f5d34;text-decoration:none;border-bottom:1px solid #9db89a}
+.info-card a:hover{border-bottom-color:#2f5d34}
+.creators-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.creator-pill{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;max-width:none}
+.news-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.news-item{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:baseline;padding-top:10px;border-top:1px solid #E1E8DE;font-size:14px;line-height:1.5;color:#374151}
+.news-item:first-child{border-top:0;padding-top:0}
+.news-date{font-size:12.5px;font-weight:600;color:#2f5d34;font-variant-numeric:tabular-nums;white-space:nowrap}
+.news-note{font-size:12px;color:#6b7280;margin:-4px 0 10px}
+.info-cta{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.contact-form{margin-top:14px}
+.contact-form .field{margin-bottom:12px}
+.contact-form .req{color:#9c2f1b}
+.contact-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.contact-actions .tbtn.primary{padding:9px 20px;font-size:14px}
+.contact-actions .tbtn.primary:disabled{opacity:.65;cursor:not-allowed}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.foot-nav{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.foot-link{appearance:none;border:0;background:transparent;padding:0;color:#2f5d34;font-size:12.5px;font-weight:600;border-bottom:1px solid #9db89a}
+.foot-link:hover{border-bottom-color:#2f5d34}
+
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1f2937;color:#fff;padding:9px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:all .25s ease;z-index:80;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
@@ -246,6 +275,9 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
   .cat-name{font-size:13px}
   .cat-actions{gap:4px}
   .cat-actions .sbtn{font-size:11.5px;padding:6px 4px}
+  .info-card{padding:16px 14px}
+  .info-card h1{font-size:20px}
+  .news-item{grid-template-columns:1fr;gap:2px}
 }
 @media (max-width:400px){
   .row{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -266,6 +298,8 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
     <div class="navtabs" role="tablist" aria-label="Sección">
       <button type="button" class="vbtn on" role="tab" aria-selected="true" data-tab="collection">Mi colección</button>
       <button type="button" class="vbtn" role="tab" aria-selected="false" data-tab="catalog" id="catTabBtn">Catálogo</button>
+      <button type="button" class="vbtn" role="tab" aria-selected="false" data-tab="about" id="aboutTabBtn">Acerca de</button>
+      <button type="button" class="vbtn" role="tab" aria-selected="false" data-tab="contact" id="contactTabBtn">Contactanos</button>
     </div>
     <div class="pills coll-only" role="group" aria-label="Estado" id="statusPills"></div>
     <div class="views coll-only" role="group" aria-label="Agrupar">
@@ -289,7 +323,7 @@ main{max-width:1380px;margin:0 auto;padding:8px 28px 64px}
   </div>
 </header>
 <main id="main"></main>
-<footer class="foot">Las opiniones son resúmenes de lo que dijeron los creadores en sus videos, con el link al minuto. Las notas, los acordes y los puntajes del catálogo vienen de Fragrantica; las fichas agregadas fuera del catálogo vienen de <a href="https://www.scento.com/" target="_blank" rel="noopener noreferrer" style="color:#2f5d34">Scento Perfume API (scento.com)</a>. Tu colección se guarda solo en este navegador: exportala para hacer una copia o pasarla a otro dispositivo.</footer>
+<footer class="foot">Las opiniones son resúmenes de lo que dijeron los creadores en sus videos, con el link al minuto. Las notas, los acordes y los puntajes del catálogo vienen de Fragrantica; las fichas agregadas fuera del catálogo vienen de <a href="https://www.scento.com/" target="_blank" rel="noopener noreferrer" style="color:#2f5d34">Scento Perfume API (scento.com)</a>. Tu colección se guarda solo en este navegador: exportala para hacer una copia o pasarla a otro dispositivo.<div class="foot-nav"><button type="button" class="foot-link" data-tab="about">Acerca de</button><span>·</span><button type="button" class="foot-link" data-tab="contact">Contactanos</button></div></footer>
 <div class="backdrop" id="backdrop"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dtitle">
   <div class="drawer-top">
@@ -307,6 +341,9 @@ var BY_ID = Object.create(null);
 var KEY = 'perfumes-coleccion-v1';
 var SCENTO_API = 'https://www.scento.com/api/perfume/v1';
 var SCENTO_CITE = 'Scento Perfume API, scento.com';
+var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+var WEB3FORMS_KEY = 'ea06f901-ea27-4049-9c55-e534cd89ba0f';
+var contactSending = false;
 var state = { items: [] };
 var ui = { tab: 'collection', status: 'all', group: 'season', layout: 'shelf', q: '', season: 'all', occ: 'all' };
 var catUi = { q: '', brand: 'all', gender: 'all', season: 'all', occ: 'all', limit: 48 };
@@ -1068,18 +1105,18 @@ function renderCatalogView(){
 
 function renderPills(){
   var n = state.items.length, t = state.items.filter(function(i){ return i.status === 'tengo'; }).length, w = n - t;
-  var isCat = ui.tab === 'catalog';
-  document.querySelectorAll('[data-tab]').forEach(function(b){
+  var isColl = ui.tab === 'collection';
+  document.querySelectorAll('.navtabs [data-tab]').forEach(function(b){
     var on = b.dataset.tab === ui.tab;
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  document.querySelectorAll('.coll-only').forEach(function(el){ el.classList.toggle('hide', isCat); });
+  document.querySelectorAll('.coll-only').forEach(function(el){ el.classList.toggle('hide', !isColl); });
   document.getElementById('statusPills').innerHTML =
     '<button type="button" class="pill' + (ui.status === 'all' ? ' on' : '') + '" data-status="all">Todos (' + n + ')</button>' +
     '<button type="button" class="pill' + (ui.status === 'tengo' ? ' on' : '') + '" data-status="tengo">Tengo (' + t + ')</button>' +
     '<button type="button" class="pill' + (ui.status === 'wishlist' ? ' on' : '') + '" data-status="wishlist">Wishlist (' + w + ')</button>';
-  document.getElementById('collSearchWrap').style.display = (!isCat && n) ? '' : 'none';
+  document.getElementById('collSearchWrap').style.display = (isColl && n) ? '' : 'none';
 }
 
 var lastCols = 0;
@@ -1095,6 +1132,8 @@ function render(){
 function renderMain(){
   renderPills();
   if (ui.tab === 'catalog') { renderCatalogView(); return; }
+  if (ui.tab === 'about') { renderAboutView(); return; }
+  if (ui.tab === 'contact') { renderContactView(); return; }
   var main = document.getElementById('main');
   if (!state.items.length) {
     var prev = document.getElementById('heroq');
@@ -1129,6 +1168,136 @@ function renderMain(){
     SEASON_GROUPS.forEach(function(g){ h += shelfSection(g.title, g.icon, items.filter(function(i){ return seasonKey(info(i)) === g.key; })); });
   }
   main.innerHTML = h;
+}
+
+
+function renderAboutView(){
+  var main = document.getElementById('main');
+  var creators = [
+    ['Huele Pectacular', 'h'],
+    ['Senda Olfativa', 's'],
+    ['Andrés Perfume-Man', 'a'],
+    ['325perfumes', 'o'],
+    ['Mr Elixir', 'm'],
+    ['Fragancias en la Patagonia', 'p'],
+    ['Diego Parfums', 'd']
+  ];
+  var news = [
+    ['1/1/2027', 'Se sumaron las secciones Contactanos (con formulario de contacto) y Acerca de con créditos y novedades.'],
+    ['1/1/2027', 'Búsqueda en Scento para perfumes que no están en el catálogo (con opción de subir tu propia foto) y vista "Catálogo" con buscador y filtros.'],
+    ['29/12/2026', 'Mudanza del sitio a perfumitos.github.io.'],
+    ['29/12/2026', 'Mejoras de seguridad en la importación de colecciones y política de seguridad de contenido (CSP).'],
+    ['29/12/2026', 'Lanzamiento con 300 perfumes, listas Tengo y Wishlist, estantería por estación, fichas con opiniones y links a los videos, y exportar/importar.']
+  ];
+  main.innerHTML =
+    '<div class="info-panel" id="aboutView">' +
+      '<section class="info-card">' +
+        '<h1>Acerca de Perfumitos</h1>' +
+        '<p><strong>Perfumitos</strong> es un sitio gratis y sin fines de lucro pensado para armar y organizar tu colección y tu wishlist de perfumes de forma simple.</p>' +
+        '<p>No hace falta registrarse ni crear una cuenta: tus datos quedan guardados únicamente en tu propio navegador. Cuando quieras hacer una copia o pasar tu colección a otro dispositivo, usá los botones <strong>Exportar</strong> e <strong>Importar</strong>.</p>' +
+        '<div class="info-cta">' +
+          '<span>¿Tenés una sugerencia, encontraste un error o querés escribirnos?</span>' +
+          '<button type="button" class="tbtn primary" data-tab="contact">Ir a Contactanos</button>' +
+        '</div>' +
+      '</section>' +
+      '<section class="info-card">' +
+        '<h2>Créditos</h2>' +
+        '<p>Las opiniones que aparecen en las fichas son resúmenes con link al minuto exacto de los videos de estos 7 creadores, que hacen el gran trabajo de reseñar los perfumes:</p>' +
+        '<div class="creators-list">' +
+          creators.map(function(c){ return '<span class="creator-pill op-who ' + c[1] + '">' + esc(c[0]) + '</span>'; }).join('') +
+        '</div>' +
+        '<p>Las fotos, las notas, los acordes y los puntajes del catálogo base provienen de <strong>Fragrantica</strong>. Para buscar y agregar perfumes que no están en el catálogo usamos <a href="https://www.scento.com/" target="_blank" rel="noopener noreferrer">Scento Perfume API</a>.</p>' +
+      '</section>' +
+      '<section class="info-card">' +
+        '<h2>Novedades</h2>' +
+        '<p class="news-note">De la más nueva a la más vieja (fechas en hora de Argentina).</p>' +
+        '<ul class="news-list">' +
+          news.map(function(n){ return '<li class="news-item"><span class="news-date">' + esc(n[0]) + '</span><span>' + esc(n[1]) + '</span></li>'; }).join('') +
+        '</ul>' +
+      '</section>' +
+    '</div>';
+}
+
+function renderContactView(){
+  var main = document.getElementById('main');
+  main.innerHTML =
+    '<div class="info-panel" id="contactView">' +
+      '<section class="info-card">' +
+        '<h1>Contactanos</h1>' +
+        '<p>¿Querés sugerir un perfume, avisar de algún problema o mandarnos un comentario? Completá el formulario y te respondemos a tu email.</p>' +
+        '<form id="contactForm" class="contact-form" novalidate>' +
+          '<input type="checkbox" name="botcheck" id="cBotcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+          '<div class="field"><label for="cName">Nombre <span class="req">*</span></label><input type="text" id="cName" name="name" required autocomplete="name" maxlength="120" placeholder="Tu nombre"></div>' +
+          '<div class="field"><label for="cEmail">Tu email <span class="req">*</span></label><input type="email" id="cEmail" name="email" required autocomplete="email" maxlength="160" placeholder="tu@email.com"></div>' +
+          '<div class="field"><label for="cSubject">Asunto (opcional)</label><input type="text" id="cSubject" name="subject" maxlength="160" placeholder="Sugerencia, consulta o perfume que falta"></div>' +
+          '<div class="field"><label for="cMessage">Mensaje <span class="req">*</span></label><textarea id="cMessage" name="message" required maxlength="3000" placeholder="Escribí tu mensaje acá…"></textarea></div>' +
+          '<div class="contact-actions">' +
+            '<button type="submit" class="tbtn primary" id="cSubmit">Enviar</button>' +
+          '</div>' +
+          '<div id="cMsg" class="msg" role="status" aria-live="polite"></div>' +
+        '</form>' +
+      '</section>' +
+    '</div>';
+}
+
+function handleContactSubmit(form){
+  if (contactSending) return;
+  var msgEl = document.getElementById('cMsg');
+  var btn = document.getElementById('cSubmit');
+  var hp = document.getElementById('cBotcheck');
+  var name = (document.getElementById('cName').value || '').trim();
+  var email = (document.getElementById('cEmail').value || '').trim();
+  var subject = (document.getElementById('cSubject').value || '').trim();
+  var message = (document.getElementById('cMessage').value || '').trim();
+
+  function setMsg(text, isErr){
+    if (!msgEl) return;
+    msgEl.textContent = text;
+    msgEl.className = 'msg' + (isErr ? ' err' : '');
+  }
+
+  if (hp && hp.checked) {
+    form.reset();
+    setMsg('¡Mensaje enviado! Gracias por escribir.', false);
+    return;
+  }
+  if (!name) { setMsg('Ingresá tu nombre.', true); document.getElementById('cName').focus(); return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setMsg('Ingresá un email válido para poder responderte.', true); document.getElementById('cEmail').focus(); return; }
+  if (!message || message.length < 3) { setMsg('Escribí tu mensaje antes de enviar.', true); document.getElementById('cMessage').focus(); return; }
+
+  contactSending = true;
+  if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
+  setMsg('Enviando…', false);
+
+  fetch(WEB3FORMS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_KEY,
+      subject: subject || 'Mensaje desde Perfumitos',
+      from_name: 'Perfumitos',
+      name: name,
+      email: email,
+      message: message,
+      botcheck: false
+    })
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){ return { ok: r.ok, data: d }; });
+  }).then(function(res){
+    if (res.ok && res.data && res.data.success) {
+      form.reset();
+      setMsg('¡Mensaje enviado! Gracias por escribir, te respondemos a tu email.', false);
+      toast('Mensaje enviado');
+    } else {
+      setMsg('No se pudo enviar el mensaje. Probá de nuevo en unos minutos.', true);
+    }
+  }).catch(function(){
+    setMsg('No se pudo enviar el mensaje. Revisá tu conexión y probá de nuevo.', true);
+  }).then(function(){
+    contactSending = false;
+    var b = document.getElementById('cSubmit');
+    if (b) { b.disabled = false; b.textContent = 'Enviar'; }
+  });
 }
 
 // ---------- drawer ----------
@@ -1415,6 +1584,7 @@ document.addEventListener('change', function(e){
     e.target.value = '';
   }
 });
+document.addEventListener('submit', function(e){ if (e.target && e.target.id === 'contactForm') { e.preventDefault(); handleContactSubmit(e.target); } });
 document.getElementById('addBtn').addEventListener('click', function(){ addQuery = ''; openAdd('', false); });
 document.getElementById('exportBtn').addEventListener('click', exportJson);
 document.getElementById('importBtn').addEventListener('click', function(){ document.getElementById('importFile').click(); });
